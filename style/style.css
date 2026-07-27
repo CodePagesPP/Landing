@@ -102,7 +102,14 @@ nav ul li a.active::after {
 .contact-header {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
+}
+
+.gaf-certified-badge {
+    width: clamp(84px, 8vw, 110px);
+    height: auto;
+    display: block;
+    flex: 0 0 auto;
 }
 
 .contact-header i {
@@ -167,13 +174,6 @@ nav ul li a.active::after {
     letter-spacing: 1px;
     line-height: 1.6;
     margin-bottom: 20px;
-}
-
-.lightning-icon {
-    color: var(--copper);
-    font-size: 18px;
-    margin-bottom: 10px;
-    margin-left: 100px;
 }
 
 .hero-title {
@@ -577,6 +577,13 @@ nav ul li a.active::after {
 
     .contact-header {
         margin-top: 10px;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .gaf-certified-badge {
+        width: 78px;
     }
 
     .hero-wrapper {
@@ -706,52 +713,60 @@ nav ul li a.active::after {
 
 .step-card {
     flex: 1;
-    border: 1px solid rgba(182, 95, 51, 0.4); /* Borde copper tenue */
+    border: 1px solid rgba(182, 95, 51, 0.22);
     border-radius: 8px;
-    padding: 30px 25px 30px 45px;
+    padding: 28px 24px 28px 34px;
     position: relative;
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.38);
     display: flex;
     align-items: center;
+    min-height: 112px;
 }
 
 /* Círculo del número */
 .step-number {
     position: absolute;
-    left: -20px;
+    left: -16px;
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(calc(-50% - 2px));
     width: 40px;
     height: 40px;
     background-color: var(--copper);
     color: #fff;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading);
-    font-size: 20px;
-    font-weight: 600;
-    border: 6px solid var(--light-bg); /* Crea la ilusión de recorte */
+    display: grid;
+    place-items: center;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    border: 4px solid var(--light-bg);
+    box-shadow: 0 0 0 1px rgba(182, 95, 51, 0.12);
+    z-index: 2;
 }
 
-/* Flecha conectora */
-.step-arrow {
-    position: absolute;
-    right: -25px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background-color: var(--dark-blue);
-    color: var(--copper);
-    border-radius: 50%;
+.step-content {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 18px;
+    width: 100%;
+}
+
+.step-text h3 {
+    font-family: var(--font-body);
     font-size: 14px;
-    border: 6px solid var(--light-bg);
-    z-index: 2;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--dark-blue);
+    margin-bottom: 6px;
+}
+
+.step-text p {
+    font-size: 13px;
+    line-height: 1.45;
+    color: #5f6b78;
 }
 
 .step-content {
@@ -960,10 +975,7 @@ nav ul li a.active::after {
         gap: 20px;
     }
     .step-card {
-        padding-left: 50px;
-    }
-    .step-arrow {
-        display: none; /* Ocultamos las flechas en layout vertical */
+        padding-left: 34px;
     }
     .process-bottom-row {
         flex-direction: column;
@@ -976,6 +988,23 @@ nav ul li a.active::after {
 @media (max-width: 768px) {
     .process-title {
         font-size: 36px;
+    }
+    .step-card {
+        padding: 24px 18px 24px 30px;
+    }
+    .step-content {
+        gap: 14px;
+    }
+    .step-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+    .step-text h3 {
+        font-size: 13px;
+    }
+    .step-text p {
+        font-size: 12px;
     }
     .process-testimonial {
         flex-direction: column-reverse;
@@ -2042,13 +2071,11 @@ nav ul li a.active::after {
     margin: 0;
 }
 
-.trust-feature .gaf-logo {
-    background-color: transparent;
-    color: var(--copper);
-    font-family: Arial, sans-serif;
-    font-weight: 900;
-    font-size: 14px;
-    padding: 0;
+.gaf-feature-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
 }
 
 .trust-feature h4 {
@@ -2092,6 +2119,13 @@ nav ul li a.active::after {
     /* ensure no borders from generic classes */
     border: none;
     background: transparent;
+}
+
+.gaf-badge-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
 }
 
 .custom-badge-svg {
@@ -2592,7 +2626,7 @@ nav ul li a.active::after {
 
 .srv-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     text-align: left;
 }
@@ -2800,6 +2834,11 @@ nav ul li a.active::after {
     flex: 1.4;
 }
 
+.footer-col.footer-privacy {
+    flex: 1.4;
+    max-width: 360px;
+}
+
 /* Logo */
 .footer-logo {
     display: inline-flex;
@@ -2917,23 +2956,67 @@ nav ul li a.active::after {
     margin-bottom: 2px;
 }
 
-/* Bottom Bar */
-.footer-bottom {
-    max-width: 1400px;
-    margin: 50px auto 0;
-    padding: 25px 50px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+.privacy-card {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 13px;
-    color: #8b9298;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(182, 95, 51, 0.24);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
 }
 
-.footer-bottom-links {
+.privacy-card-simple .privacy-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(182, 95, 51, 0.12);
+    color: var(--copper);
     display: flex;
-    gap: 15px;
     align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.privacy-card-copy strong {
+    display: block;
+    color: var(--light-bg);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.privacy-card-copy span {
+    display: block;
+    color: #cfd3d7;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.privacy-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: var(--copper);
+    color: var(--dark-blue);
+    border: 1px solid var(--copper);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.privacy-card-link:hover {
+    background: transparent;
+    color: var(--light-bg);
+    transform: translateY(-1px);
 }
 
 .footer-bottom-links a {
@@ -2950,6 +3033,21 @@ nav ul li a.active::after {
     color: rgba(255, 255, 255, 0.15);
 }
 
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 12px;
+    margin: 50px auto 0;
+    max-width: 1400px;
+    padding-left: 50px;
+    padding-right: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #8b9298;
+    font-size: 13px;
+    text-align: center;
+}
+
 /* Responsive adjustments */
 @media (max-width: 1100px) {
     .footer-container {
@@ -2963,6 +3061,10 @@ nav ul li a.active::after {
         flex: 1 1 100%;
         max-width: 500px;
     }
+    .footer-col.footer-privacy {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
 }
 
 @media (max-width: 768px) {
@@ -2970,11 +3072,14 @@ nav ul li a.active::after {
         flex-direction: column;
         padding: 0 30px;
     }
+    .footer-col.footer-privacy {
+        max-width: 100%;
+    }
     .footer-bottom {
         flex-direction: column;
         gap: 15px;
         text-align: center;
-        padding: 20px 30px 0;
+        padding: 12px 30px 0;
     }
 }
 
