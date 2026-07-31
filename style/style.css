@@ -3167,3 +3167,140 @@ nav ul li a.active::after {
     white-space: nowrap;
     border-width: 0;
 }
+
+/* Schedule Inspection Section */
+.schedule-inspection-section {
+    background-color: var(--dark-blue);
+    padding: 80px 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.schedule-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.schedule-text {
+    flex: 1;
+    color: #ffffff;
+}
+
+.schedule-text h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.schedule-text p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    max-width: 90%;
+}
+
+.schedule-email {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+.schedule-form-wrapper {
+    flex: 1;
+    background-color: var(--light-bg);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.schedule-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-form input,
+.schedule-form select {
+    width: 100%;
+    padding: 16px 15px;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.schedule-form input:focus,
+.schedule-form select:focus {
+    border-color: var(--copper);
+    box-shadow: 0 0 0 2px rgba(182, 95, 51, 0.2);
+}
+
+.schedule-form input::placeholder,
+.schedule-form select:invalid {
+    color: #6b7280;
+}
+
+.schedule-form select option {
+    color: var(--text-dark);
+    background-color: #ffffff;
+}
+
+.schedule-form .form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.schedule-form .form-row input,
+.schedule-form .form-row select {
+    flex: 1;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px 15px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+    .schedule-inspection-section {
+        padding: 60px 20px;
+    }
+    .schedule-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .schedule-text {
+        text-align: center;
+    }
+    .schedule-text p {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .schedule-email {
+        justify-content: center;
+    }
+    .schedule-form-wrapper {
+        width: 100%;
+        padding: 30px 20px;
+    }
+    .schedule-form .form-row {
+        flex-direction: column;
+    }
+}

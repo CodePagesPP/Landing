@@ -256,4 +256,58 @@ document.addEventListener("DOMContentLoaded", function() {
                     if (homeLink) homeLink.classList.add('active');
                 }
             });
+
+            // Schedule form submission handler
+            const scheduleForm = document.getElementById('schedule-form');
+            if (scheduleForm) {
+                scheduleForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const submitBtn = scheduleForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.textContent = 'Sending...';
+                    submitBtn.disabled = true;
+
+                    const formData = {
+                        name: document.getElementById('sf-name').value,
+                        address: document.getElementById('sf-address').value,
+                        city: document.getElementById('sf-city').value,
+                        state: document.getElementById('sf-state').value,
+                        zip: document.getElementById('sf-zip').value,
+                        phone: document.getElementById('sf-phone').value,
+                        email: document.getElementById('sf-email').value,
+                        service: document.getElementById('sf-service').value
+                    };
+
+                    try {
+                        const response = await fetch('./php/form-contacto.php', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(formData)
+                        });
+
+                        let result = {};
+                        try {
+                            result = await response.json();
+                        } catch(e) {
+                            console.warn('Response was not JSON');
+                        }
+                        
+                        if (response.ok) {
+                            alert('Thanks! We have received your request and will contact you shortly.');
+                            scheduleForm.reset();
+                        } else {
+                            alert(result.message || 'There was an error sending your request. Please try again later.');
+                        }
+                    } catch (error) {
+                        console.error('Error submitting form:', error);
+                        alert('There was an error sending your request. Please try again later.');
+                    } finally {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
         });
