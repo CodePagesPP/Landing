@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     if (stage && loader && progressFill) {
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        const TOTAL_FRAMES = isMobile ? 151 : 121;
+        const TOTAL_FRAMES = 121;
         const FRAME_PATH = (i) => isMobile 
             ? `./assets/frames-vertical/frame_${String(i + 1).padStart(4, "0")}.jpg`
             : `./assets/frames/frame_${String(i + 1).padStart(4, "0")}.jpg`;
