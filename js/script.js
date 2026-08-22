@@ -1,12 +1,24 @@
 import * as THREE from "three";
 
 document.addEventListener("DOMContentLoaded", function() {
-    // --- Scroll animation logic ---
-    const stage = document.getElementById("canvas-stage");
-    const loader = document.getElementById("loader");
-    const progressFill = document.getElementById("progress-fill");
+    const header = document.querySelector("header");
 
-    if (stage && loader && progressFill) {
+    function syncHeaderHeight() {
+        if (header) {
+            document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+        }
+    }
+
+    syncHeaderHeight();
+    window.addEventListener("resize", syncHeaderHeight);
+
+    // --- Scroll animation logic (loaded only when #layers approaches the viewport) ---
+    function initLayersAnimation() {
+        const stage = document.getElementById("canvas-stage");
+        const loader = document.getElementById("loader");
+        const progressFill = document.getElementById("progress-fill");
+
+        if (stage && loader && progressFill) {
         const isMobile = window.matchMedia("(max-width: 768px)").matches;
         const TOTAL_FRAMES = 121;
         const FRAME_PATH = (i) => isMobile 
@@ -125,9 +137,9 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         function getScrollProgress() {
-            const homeSection = document.getElementById("home");
-            if (!homeSection) return 0;
-            const rect = homeSection.getBoundingClientRect();
+            const layersSection = document.getElementById("layers");
+            if (!layersSection) return 0;
+            const rect = layersSection.getBoundingClientRect();
             const maxScroll = rect.height - window.innerHeight;
             const scrolled = -rect.top;
             return maxScroll > 0 ? Math.min(1, Math.max(0, scrolled / maxScroll)) : 0;
@@ -149,6 +161,17 @@ document.addEventListener("DOMContentLoaded", function() {
             fitPlaneToViewport();
             renderer.render(scene, camera);
         });
+        }
+    }
+
+    const layersSection = document.querySelector('#layers');
+    if (layersSection) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            if (!entries[0].isIntersecting) return;
+            obs.disconnect();
+            initLayersAnimation();
+        }, { rootMargin: '800px 0px' });
+        observer.observe(layersSection);
     }
 
     const cards = document.querySelectorAll('.ts-card');
